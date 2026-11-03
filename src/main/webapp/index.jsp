@@ -1,3 +1,5 @@
+<%-- Author: Mohamed Elkamil --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@include file="header.jsp" %>
 
     <main id="home">
@@ -83,22 +85,29 @@
 
         <section id="register">
             <h2>Fan Registration</h2>
+
+            <c:if test="${not empty message}">
+                <p style="color: red; font-weight: bold;">${message}</p>
+            </c:if>
+
             <form action="FormServlet" method="post">
 
                 <label>Name:</label>
-                <input type="text" name="name" placeholder="Enter your name"/><br>
+                <input type="text" name="name" placeholder="Enter your name"
+                       value="${name}"/><br>
 
                 <label>Email:</label>
-                <input type="text" name="email" placeholder="Enter your email"/><br>
+                <input type="text" name="email" placeholder="Enter your email"
+                       value="${email}"/><br>
 
                 <label>Favorite Team:</label>
                 <select name="favoriteTeam">
                     <option value="">Select a team</option>
-                    <option value="Chiefs">Kansas City Chiefs</option>
-                    <option value="49ers">San Francisco 49ers</option>
-                    <option value="Cowboys">Dallas Cowboys</option>
-                    <option value="Packers">Green Bay Packers</option>
-                    <option value="Bills">Buffalo Bills</option>
+                    <option value="Chiefs" ${favoriteTeam == 'Chiefs' ? 'selected' : ''}>Kansas City Chiefs</option>
+                    <option value="49ers" ${favoriteTeam == '49ers' ? 'selected' : ''}>San Francisco 49ers</option>
+                    <option value="Cowboys" ${favoriteTeam == 'Cowboys' ? 'selected' : ''}>Dallas Cowboys</option>
+                    <option value="Packers" ${favoriteTeam == 'Packers' ? 'selected' : ''}>Green Bay Packers</option>
+                    <option value="Bills" ${favoriteTeam == 'Bills' ? 'selected' : ''}>Buffalo Bills</option>
                 </select><br>
 
                 <label>Preferred Content:</label>
@@ -115,15 +124,19 @@
                 <input type="checkbox" name="notify" value="app"> App Notifications<br><br>
 
                 <label>Experience Level:</label><br>
-                <input type="radio" name="experience" value="casual"> Casual Fan<br>
-                <input type="radio" name="experience" value="dedicated"> Dedicated Fan<br>
-                <input type="radio" name="experience" value="superfan"> Super Fan<br><br>
+                <input type="radio" name="experience" value="casual" ${experience == 'casual' ? 'checked' : ''}> Casual Fan<br>
+                <input type="radio" name="experience" value="dedicated" ${experience == 'dedicated' ? 'checked' : ''}> Dedicated Fan<br>
+                <input type="radio" name="experience" value="superfan" ${experience == 'superfan' ? 'checked' : ''}> Super Fan<br><br>
 
                 <label>&nbsp;</label>
                 <input type="submit" value="Submit"/><br>
 
             </form>
         </section>
+
+        <c:if test="${not empty message}">
+            <script>window.location.hash = 'register';</script>
+        </c:if>
 
         <aside id="sidebar">
             <h3>Quick Info</h3>

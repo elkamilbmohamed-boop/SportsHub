@@ -24,7 +24,7 @@ public class FormServlet extends HttpServlet {
         String[] notify = request.getParameterValues("notify");
         String[] content = request.getParameterValues("content");
 
-        // store the data so the JSP can show it
+        // store the data so the JSP pages can show it
         request.setAttribute("name", name);
         request.setAttribute("email", email);
         request.setAttribute("favoriteTeam", favoriteTeam);
@@ -32,9 +32,40 @@ public class FormServlet extends HttpServlet {
         request.setAttribute("notify", notify);
         request.setAttribute("content", content);
 
-        // send the user to the confirmation page
+        // check the form data before accepting it
+        String message = validate(name, email, favoriteTeam, experience);
+
+        String url;
+        if (message != null) {
+            // something is wrong, send them back to the form
+            request.setAttribute("message", message);
+            url = "/index.jsp";
+        } else {
+            // everything is good, show the confirmation page
+            url = "/registrationConfirm.jsp";
+        }
+
         getServletContext()
-                .getRequestDispatcher("/registrationConfirm.jsp")
+                .getRequestDispatcher(url)
                 .forward(request, response);
+    }
+
+    // returns an error message, or null if everything is valid
+    private String validate(String name, String email,
+            String favoriteTeam, String experience) {
+
+        if (name == null || name.trim().isEmpty()) {
+            return "Please enter your name.";
+        }
+        if (email == null || !email.trim().matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            return "Please enter a valid email address, like name@email.com.";
+        }
+        if (favoriteTeam == null || favoriteTeam.isEmpty()) {
+            return "Please select your favorite team.";
+        }
+        if (experience == null) {
+            return "Please choose your experience level.";
+        }
+        return null;
     }
 }
