@@ -5,7 +5,7 @@
     <main>
         <section>
             <h2>Registration Confirmed!</h2>
-            <p>Thanks for signing up, ${name}!</p>
+            <p>Welcome to Sports Hub, ${name}! Thanks for signing up.</p>
 
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Favorite Team:</strong> ${favoriteTeam}</p>
