@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.validator.routines.EmailValidator;
 
+// Handles the Sports Hub fan sign-up form: checks the info and
+// shows the confirmation page or sends the fan back with an error.
 @WebServlet("/FormServlet")
 public class FormServlet extends HttpServlet {
 
