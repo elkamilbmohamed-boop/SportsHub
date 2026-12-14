@@ -33,4 +33,4 @@
         </section>
     </main>
 
-<%@include file="footer.jsp" %>its s
+<%@include file="footer.jsp" %>

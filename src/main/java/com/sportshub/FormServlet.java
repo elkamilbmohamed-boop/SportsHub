@@ -7,6 +7,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.apache.commons.validator.routines.EmailValidator;
 
 @WebServlet("/FormServlet")
 public class FormServlet extends HttpServlet {
@@ -57,7 +58,8 @@ public class FormServlet extends HttpServlet {
         if (name == null || name.trim().isEmpty()) {
             return "Please enter your name.";
         }
-        if (email == null || !email.trim().matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+        // use the Commons Validator library to check the email
+        if (email == null || !EmailValidator.getInstance().isValid(email.trim())) {
             return "Please enter a valid email address, like name@email.com.";
         }
         if (favoriteTeam == null || favoriteTeam.isEmpty()) {

@@ -29,9 +29,16 @@
         <artifactId>jakarta.servlet.jsp.jstl</artifactId>
         <version>2.0.0</version>
     </dependency>
+    <!-- Apache Commons Validator: used to check email addresses -->
+    <dependency>
+        <groupId>commons-validator</groupId>
+        <artifactId>commons-validator</artifactId>
+        <version>1.9.0</version>
+    </dependency>
 </dependencies>
     
     <build>
+        <finalName>sportshub</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
